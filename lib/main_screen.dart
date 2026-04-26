@@ -15,9 +15,9 @@ class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
   // disini ubah data
-  int battery = 80;
-  int used = 190;
-  int remaining = 50;
+  int battery = 25;
+  int used = 1200;
+  int remaining = 200;
   bool isOnline = false;
   String lastLocation = "Jalan ketintang No.159";
 

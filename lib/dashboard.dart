@@ -18,13 +18,13 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF2F4F7),
       body: SafeArea(
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(30),
-              height: 200,
+              padding: const EdgeInsets.all(24),
+              height: 140,
               width: double.infinity,
               decoration: const BoxDecoration(
                 color: Color(0XFF223148),
@@ -33,74 +33,128 @@ class DashboardScreen extends StatelessWidget {
                   bottomRight: Radius.circular(30),
                 ),
               ),
-              child: Column(
+              child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    "Selamat Datang, Floren",
+                  Text(
+                    "Dashboard",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 28,
+                      fontSize: 26,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 15),
-
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.circle,
-                        color: isOnline ? Colors.green : Colors.red,
-                        size: 12,
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        isOnline
-                            ? "Status Sistem Aktif"
-                            : "Perangkat Offline",
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ],
+                  SizedBox(height: 5),
+                  Text(
+                    "VoxSight AI Monitoring",
+                    style: TextStyle(color: Colors.white70),
                   ),
                 ],
               ),
             ),
 
-            Expanded(
+            const SizedBox(height: 20),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Container(
                 padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF2F4F7),
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(30),
-                    topRight: Radius.circular(30),
-                  ),
+                decoration: BoxDecoration(
+                  color: const Color(0XFF223148),
+                  borderRadius: BorderRadius.circular(20),
                 ),
-                child: Column(
+                child: Row(
                   children: [
-                    const SizedBox(height: 25),
-
-                    // 🔋 BATTERY
-                    _buildCard(
-                      title: 'Baterai',
-                      child: _buildPieChart(
-                        battery.toDouble(),
-                        Colors.green,
-                        "$battery%",
+                    Container(
+                      height: 60,
+                      width: 60,
+                      decoration: BoxDecoration(
+                        color: Colors.white12,
+                        borderRadius: BorderRadius.circular(15),
                       ),
+                      child: const Icon(Icons.remove_red_eye,
+                          color: Colors.white),
                     ),
 
-                    const SizedBox(height: 25),
+                    const SizedBox(width: 15),
 
-                    _buildCard(
-                      title: "Internet",
-                      child: _buildInternetChart(
-                        used: used.toDouble(),
-                        remaining: remaining.toDouble(),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            "VoxSight AI-001",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          const Text(
+                            "Smart Glasses • ID: VS2024-001",
+                            style: TextStyle(color: Colors.white70),
+                          ),
+                          const SizedBox(height: 8),
+
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.circle,
+                                size: 10,
+                                color:
+                                    isOnline ? Colors.green : Colors.red,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                isOnline ? "Connected" : "Offline",
+                                style: TextStyle(
+                                  color: isOnline
+                                      ? Colors.green
+                                      : Colors.red,
+                                ),
+                              ),
+                            ],
+                          )
+                        ],
                       ),
-                    ),
+                    )
                   ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    children: [
+                      _buildCard(
+                        child: _buildPieChart(
+                          battery.toDouble(),
+                          Colors.green,
+                          "$battery%",
+                          "Battery",
+                        ),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      _buildCard(
+                        child: _buildInternetChart(
+                          used: used.toDouble(),
+                          remaining: remaining.toDouble(),
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -110,70 +164,66 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCard({required String title, required Widget child}) {
+  Widget _buildCard({required Widget child}) {
     return Container(
+      padding: const EdgeInsets.all(20),
       width: double.infinity,
-      padding: const EdgeInsets.all(25),
-      margin: const EdgeInsets.symmetric(horizontal: 8),
+      height: 220,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
             color: Colors.black12,
-            blurRadius: 10,
+            blurRadius: 15,
           )
         ],
       ),
-      child: Column(
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
-          ),
-          const SizedBox(height: 25),
-          child,
-        ],
-      ),
+      child: child,
     );
   }
 
-  Widget _buildPieChart(double value, Color color, String text) {
-    return Stack(
-      alignment: Alignment.center,
+  Widget _buildPieChart(
+      double value, Color color, String text, String label) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SizedBox(
-          height: 130,
-          width: 130,
-          child: PieChart(
-            PieChartData(
-              sectionsSpace: 2,
-              centerSpaceRadius: 40,
-              sections: [
-                PieChartSectionData(
-                  value: value,
-                  color: color,
-                  showTitle: false,
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox(
+              height: 140,
+              width: 140,
+              child: PieChart(
+                PieChartData(
+                  sectionsSpace: 2,
+                  centerSpaceRadius: 45,
+                  sections: [
+                    PieChartSectionData(
+                      value: value,
+                      color: color,
+                      showTitle: false,
+                    ),
+                    PieChartSectionData(
+                      value: 100 - value,
+                      color: Colors.grey.shade300,
+                      showTitle: false,
+                    ),
+                  ],
                 ),
-                PieChartSectionData(
-                  value: 100 - value,
-                  color: Colors.grey.shade300,
-                  showTitle: false,
-                ),
-              ],
+              ),
             ),
-          ),
+            Text(
+              text,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+            ),
+          ],
         ),
-        Text(
-          text,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
-        ),
+        const SizedBox(height: 18),
+        Text(label),
       ],
     );
   }
@@ -183,17 +233,18 @@ class DashboardScreen extends StatelessWidget {
     required double remaining,
   }) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Stack(
           alignment: Alignment.center,
           children: [
             SizedBox(
-              height: 130,
-              width: 130,
+              height: 140,
+              width: 140,
               child: PieChart(
                 PieChartData(
                   sectionsSpace: 2,
-                  centerSpaceRadius: 40,
+                  centerSpaceRadius: 45,
                   sections: [
                     PieChartSectionData(
                       value: used,
@@ -213,19 +264,13 @@ class DashboardScreen extends StatelessWidget {
               "${remaining.toInt()} MB",
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 14,
+                fontSize: 15,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 20),
-        Text(
-          "${used.toInt()} MB terpakai",
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
-          ),
-        ),
+        const SizedBox(height: 18),
+        const Text("Internet used 1000"),
       ],
     );
   }
